@@ -1,0 +1,37 @@
+---
+import reference from '../assets/referencia.jpg';
+
+// The mockup supplies the crest and decorative graphics.
+const crops = {
+  crest: { x: 62, y: 140, width: 226, height: 232 },
+  paint: { x: 0, y: 0, width: 136, height: 110 },
+  terrace: { x: 0, y: 400, width: 303, height: 124 },
+};
+
+interface Props {
+  subject: keyof typeof crops;
+  alt: string;
+  class?: string;
+  priority?: boolean;
+}
+
+const { subject, alt, class: className, priority = false } = Astro.props;
+const { x, y, width, height } = crops[subject];
+const styles = {
+  '--crop-ratio': width + ' / ' + height,
+  '--image-width': (reference.width / width) * 100 + '%',
+  '--image-left': (-x / width) * 100 + '%',
+  '--image-top': (-y / height) * 100 + '%',
+};
+---
+
+<span class:list={['photo', className]} style={styles}>
+  <img
+    src={reference.src}
+    alt={alt}
+    width={reference.width}
+    height={reference.height}
+    loading={priority ? 'eager' : 'lazy'}
+    draggable="false"
+  />
+</span>

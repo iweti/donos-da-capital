@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import { gallery } from '../content/gallery';
+---
+
+<section class="gallery" id="galeria" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">Galeria</h2>
+  <div class="gallery-grid">
+    {gallery.map((photo) => (
+      <button class="gallery-item" type="button" data-dialog={'foto-' + photo.id}>
+        <Image
+          src={photo.image}
+          alt=""
+          width={720}
+          widths={[360, 540, 720]}
+          sizes="(max-width: 690px) calc(100vw - 2rem), (max-width: 900px) 46vw, 29vw"
+          style={{ objectPosition: photo.position }}
+        />
+        <span>{photo.title} <i class="ph ph-arrows-out" aria-hidden="true"></i></span>
+      </button>
+    ))}
+  </div>
+</section>
+
+{gallery.map((photo) => (
+  <dialog class="photo-dialog" id={'foto-' + photo.id} aria-labelledby={'titulo-' + photo.id}>
+    <form method="dialog">
+      <button class="dialog-close" aria-label="Fechar"><i class="ph ph-x" aria-hidden="true"></i></button>
+    </form>
+    <h2 id={'titulo-' + photo.id}>{photo.title}</h2>
+    <Image
+      class="photo-dialog-image"
+      src={photo.image}
+      alt={photo.alt}
+      width={Math.min(1440, photo.image.width)}
+      widths={[640, 960, Math.min(1440, photo.image.width)]}
+      sizes="(max-width: 850px) calc(100vw - 5rem), 800px"
+    />
+    <a class="text-link" href={photo.post} target="_blank" rel="noopener noreferrer">
+      Ver publicação no Instagram <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+    </a>
+  </dialog>
+))}

@@ -1,0 +1,80 @@
+---
+import { club } from '../content/club';
+import Photo from './Photo.astro';
+
+const navigation = [
+  { href: '#inicio', label: 'Início' },
+  { href: '#o-time', label: 'O Time' },
+  { href: '#competicoes', label: 'Competições' },
+  { href: '#noticias', label: 'Notícias' },
+  { href: '#galeria', label: 'Galeria' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+
+<header class="site-header">
+  <Photo class="header-paint" subject="paint" alt="" />
+  <div class="header-inner">
+    <a class="brand" href="#inicio">
+      <Photo class="brand-crest" subject="crest" alt="" priority />
+      <span class="brand-type">
+        Donos da Capital
+        <span>Fut7 Clube</span>
+      </span>
+    </a>
+    <nav aria-label="Navegação principal" class="desktop-nav">
+      {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+    </nav>
+    <div class="header-actions">
+      {club.instagram && (
+        <a class="icon-link" href={club.instagram} aria-label="Instagram">
+          <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+        </a>
+      )}
+      {club.youtube && (
+        <a class="icon-link" href={club.youtube} aria-label="YouTube">
+          <i class="ph ph-youtube-logo" aria-hidden="true"></i>
+        </a>
+      )}
+      {club.teamArea ? (
+        <a class="button button-primary" href={club.teamArea}>
+          <i class="ph ph-user" aria-hidden="true"></i> Área do Time
+        </a>
+      ) : (
+        <button class="button button-primary" type="button" data-dialog="area-do-time">
+          <i class="ph ph-user" aria-hidden="true"></i> Área do Time
+        </button>
+      )}
+    </div>
+    <details class="mobile-menu">
+      <summary class="button button-outline">
+        <i class="ph ph-list" aria-hidden="true"></i> Menu
+      </summary>
+      <nav aria-label="Navegação móvel">
+        {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+        {club.teamArea ? (
+          <a href={club.teamArea}>Área do Time</a>
+        ) : (
+          <button type="button" data-dialog="area-do-time">Área do Time</button>
+        )}
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+
+  menu?.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
+      menu.open = false;
+    }
+  });
+
+  menu?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary')?.focus();
+    }
+  });
+</script>

@@ -1,0 +1,37 @@
+---
+import { club } from '../content/club';
+import Photo from './Photo.astro';
+
+const match = club.nextMatch;
+const kickoff = match && new Date(match.startsAt);
+const timeZone = 'America/Sao_Paulo';
+const dateFormat = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone });
+const timeFormat = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short', timeZone });
+---
+
+<section class="game-card" id="agenda" aria-labelledby="agenda-title">
+  <h2 id="agenda-title">Próximo jogo</h2>
+  {match && kickoff && kickoff.getTime() > Date.now() ? (
+    <>
+      <div class="matchup">
+        <Photo class="match-crest" subject="crest" alt="Donos da Capital" />
+        <span class="versus" aria-label="contra">×</span>
+        <strong class="opponent">{match.opponent}</strong>
+      </div>
+      <ul class="match-details">
+        <li>
+          <i class="ph ph-calendar-blank" aria-hidden="true"></i>
+          <time datetime={kickoff.toISOString()}>{dateFormat.format(kickoff)}</time>
+        </li>
+        <li><i class="ph ph-clock" aria-hidden="true"></i>{timeFormat.format(kickoff)}</li>
+        <li><i class="ph ph-map-pin" aria-hidden="true"></i>{match.venue}</li>
+      </ul>
+    </>
+  ) : (
+    <div class="game-empty">
+      <Photo class="match-crest" subject="crest" alt="" />
+      <p>Nenhum jogo confirmado</p>
+      <span>A data, o adversário e o local serão publicados aqui.</span>
+    </div>
+  )}
+</section>
